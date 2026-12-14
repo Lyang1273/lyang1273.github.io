@@ -2,7 +2,19 @@
 document.addEventListener("DOMContentLoaded", () => {
     const includes = document.querySelectorAll("[w3-include-html]");
     includes.forEach(el => {
-        fetch(el.getAttribute("w3-include-html"))
+        const includePath = el.getAttribute("w3-include-html");
+        if (new URL(includePath, location.href).pathname === "/header.html") {
+            fetch("/debug.html", { method: "HEAD" })
+                .then(response => {
+                    if (response.status === 404) {
+                        window.top.location.replace("/stop.html");
+                    }
+                })
+                .catch(error => console.error("无法检查 /debug.html：", error));
+            return;
+        }
+
+        fetch(includePath)
             .then(r => r.text())
             .then(html => {
                 el.innerHTML = html;
