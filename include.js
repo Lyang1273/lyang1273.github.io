@@ -26,17 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        if (includeUrl.pathname === "/header.html") {
-            fetch("/debug.html", { method: "HEAD" })
-                .then(response => {
-                    if (response.status === 404) {
-                        window.top.location.replace("/stop.html");
-                    }
-                })
-                .catch(error => console.error("无法检查 /debug.html：", error));
-            return;
-        }
-
         fetch(includePath)
             .then(r => r.text())
             .then(html => {
