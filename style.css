@@ -1,3 +1,59 @@
+html {
+    min-height: 100%;
+    overflow-x: hidden;
+    background-color: transparent;
+    /* 防止 body 背景被传播到整个画布，保留壁纸在 body 之外 */
+    background-image: linear-gradient(transparent, transparent);
+}
+
+body {
+    position: relative;
+    box-sizing: border-box;
+    width: calc(100% - 40px);
+    max-width: 900px;
+    min-height: calc(100vh - 68px);
+    margin: 48px auto 20px;
+    padding: 16px 18px;
+    border: 7px solid transparent;
+    border-radius: 8px;
+    color: #1a1a1a;
+    background:
+        linear-gradient(180deg,
+            #ffffff 0%,
+            #ffffff 78%,
+            #f2f2f2 100%) padding-box,
+        linear-gradient(180deg,
+            rgba(28, 119, 255, 0.288) 100%) border-box;
+    box-shadow:
+        0 0 0 1px rgba(6, 44, 55, .85),
+        inset 0 0 0 1px rgba(13, 75, 90, .55),
+        0 6px 18px rgba(0, 0, 0, .4);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(4px);
+}
+
+/* header 放在 body 面板之外，固定在页面顶部 */
+body > object[data="/header.html"] {
+    position: absolute;
+    top: -55px;
+    left: 50%;
+    display: block;
+    width: 100vw;
+    height: 28px;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+body .vista-toolbar {
+    position: absolute;
+    top: -55px;
+    left: 50%;
+    width: 100vw;
+    height: 28px;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
 .moeicp {
     position: fixed;
     bottom: 0;

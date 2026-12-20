@@ -3,14 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <title>主页 - Lyang1273</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        .vista-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            background: transparent;
+        }
+
+        .vista-modal-overlay[hidden] {
+            display: none;
+        }
+
+        .vista-dialog {
+            width: min(380px, 100%);
+            box-sizing: border-box;
+            padding: 0 7px 7px;
+            border-radius: 8px;
+            overflow: hidden;
+            font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(180deg,
+                rgba(191, 247, 255, 0.5) 28%,
+                rgba(203, 248, 255, 0.5) 100%);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+            box-shadow:
+                0 0 0 1px rgba(6, 44, 55, .85),
+                inset 0 0 0 1px rgba(255, 255, 255, .35),
+                0 6px 18px rgba(0, 0, 0, .4);
+        }
+
+        .vista-dialog-titlebar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            height: 30px;
+            padding: 0 4px;
+            box-sizing: border-box;
+            user-select: none;
+            background: transparent;
+        }
+
+        .vista-dialog-title {
+            font-size: 13px;
+            font-weight: 400;
+            color: #111;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .vista-dialog-body {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 14px 12px;
+            background: #fff;
+        }
+
+        .vista-dialog-icon {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .28));
+        }
+
+        .vista-dialog-icon svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .vista-dialog-message {
+            margin: 1px 0 0;
+            font-size: 14px;
+            line-height: 1.55;
+            color: #164b96;
+            letter-spacing: .2px;
+        }
+
+        .vista-dialog-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding: 8px 12px 10px;
+            background: linear-gradient(180deg, #f4f4f4 0%, #e9e9e9 55%, #dedede 100%);
+            border-top: 1px solid #c6c6c6;
+        }
+
+        .vista-dialog-ok {
+            min-width: 74px;
+            height: 25px;
+            padding: 0 14px;
+            border: 1px solid #1f7fb8;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: #101010;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, .85);
+            cursor: pointer;
+            background:
+                linear-gradient(180deg,
+                    #ffffff 0%,
+                    #f4f9fc 45%,
+                    #e2edf4 50%,
+                    #d3e3ee 100%) padding-box,
+                linear-gradient(180deg,
+                    #8fd8f5 0%,
+                    #55b8e6 18%,
+                    #2f9ed5 50%,
+                    #1c86c0 82%,
+                    #4bb1df 100%) border-box;
+            box-shadow:
+                inset 0 0 0 1px rgba(255, 255, 255, .9),
+                inset 0 0 0 2px rgba(120, 200, 235, .55),
+                0 0 6px rgba(60, 170, 225, .65),
+                0 1px 2px rgba(0, 0, 0, .25);
+        }
+
+        .vista-dialog-ok:hover {
+            filter: brightness(1.06);
+        }
+
+        .vista-dialog-ok:active {
+            transform: translateY(1px);
+            box-shadow:
+                inset 0 2px 4px rgba(0, 0, 0, .25),
+                0 0 4px rgba(80, 170, 225, .45);
+        }
+
+        .vista-dialog-ok:focus-visible {
+            outline: 2px solid #2f8fd0;
+            outline-offset: 1px;
+        }
+    </style>
 </head>
 <body>
+    <div w3-include-html="/wallpaper.html"></div>
     <object data="/header.html" width="100%" height="50"></object>
 
-    <p>抱歉，该页面暂时无法访问</p>
+    <script src="/include.js"></script>
 
-<!--
     <center>
         <h1>Lyang1273的website</h1>
         <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="175" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/cn/song/patient-zero/6814997425"></iframe>
@@ -21,6 +162,7 @@
     <table border="0" align="center">
         <tr>
             <td valign="top">
+                <!--
                 <table border="10">
                     <tr>
                         <td>
@@ -30,6 +172,7 @@
                     </tr>
                 </table>
                 <br>
+                    -->
                 <table border="0" align="center">
                     <tr>
                         <td><b>联系方式</b></td>
@@ -47,6 +190,49 @@
         </tr>
     </table>
     <div class="moeicp"><a href="https://icp.gov.moe/?keyword=20261273" target="_blank">萌ICP备20261273号</a></div>
+
+    <div class="vista-modal-overlay" id="construction-modal" role="dialog" aria-modal="true" aria-labelledby="construction-modal-title">
+        <div class="vista-dialog">
+            <div class="vista-dialog-titlebar">
+                <span class="vista-dialog-title" id="construction-modal-title">网站仍在施工</span>
+            </div>
+            <div class="vista-dialog-body">
+                <div class="vista-dialog-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                        <defs>
+                            <radialGradient id="vista-error-red" cx="35%" cy="28%" r="75%">
+                                <stop offset="0" stop-color="#ff9a8a"/>
+                                <stop offset=".35" stop-color="#e83b2a"/>
+                                <stop offset=".75" stop-color="#b81610"/>
+                                <stop offset="1" stop-color="#7d0b08"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="24" cy="24" r="21" fill="#d8dde0" stroke="#8d9599" stroke-width="1.5"/>
+                        <circle cx="24" cy="24" r="18.5" fill="url(#vista-error-red)" stroke="#8e110c" stroke-width="1"/>
+                        <ellipse cx="24" cy="14.5" rx="12.5" ry="6.5" fill="#fff" opacity=".2"/>
+                        <path d="M16.5 16.5 31.5 31.5M31.5 16.5 16.5 31.5" fill="none" stroke="#fff" stroke-width="5.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <p class="vista-dialog-message">这个网站目前正在施工，请坐和放宽，戴好安全帽。</p>
+            </div>
+            <div class="vista-dialog-footer">
+                <button class="vista-dialog-ok" type="button">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var modal = document.getElementById("construction-modal");
+            if (!modal) return;
+            var closeModal = function () {
+                modal.hidden = true;
+            };
+            modal.querySelector(".vista-dialog-ok").addEventListener("click", closeModal);
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape" && !modal.hidden) closeModal();
+            });
+        })();
+    </script>
 </body>
 </html>
--->
