@@ -1,56 +1,37 @@
 html {
     min-height: 100%;
     overflow-x: hidden;
-    background-color: transparent;
-    /* 防止 body 背景被传播到整个画布，保留壁纸在 body 之外 */
-    background-image: linear-gradient(transparent, transparent);
+    background-color: rgb(0, 108, 193);
 }
 
 body {
     position: relative;
     box-sizing: border-box;
     width: calc(100% - 40px);
-    max-width: 900px;
+    max-width: 1000px;
     min-height: calc(100vh - 68px);
     margin: 48px auto 20px;
     padding: 16px 18px;
-    border: 7px solid transparent;
-    border-radius: 8px;
     color: #1a1a1a;
-    background:
-        linear-gradient(180deg,
-            #ffffff 0%,
-            #ffffff 78%,
-            #f2f2f2 100%) padding-box,
-        linear-gradient(180deg,
-            rgba(28, 119, 255, 0.288) 100%) border-box;
-    box-shadow:
-        0 0 0 1px rgba(6, 44, 55, .85),
-        inset 0 0 0 1px rgba(13, 75, 90, .55),
-        0 6px 18px rgba(0, 0, 0, .4);
-    -webkit-backdrop-filter: blur(3px);
-    backdrop-filter: blur(4px);
 }
 
 /* header 放在 body 面板之外，固定在页面顶部 */
 body > object[data="/header.html"] {
-    position: absolute;
-    top: -55px;
-    left: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
     display: block;
-    width: 100vw;
+    width: 100%;
     height: 28px;
-    transform: translateX(-50%);
     z-index: 100;
 }
 
-body .vista-toolbar {
-    position: absolute;
-    top: -55px;
-    left: 50%;
-    width: 100vw;
+body .metro-toolbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
     height: 28px;
-    transform: translateX(-50%);
     z-index: 100;
 }
 
@@ -60,4 +41,258 @@ body .vista-toolbar {
     left: 0;
     width: 100%;
     text-align: center;
+}
+
+/* 卡片：基于 header 按钮样式，默认 100x100 直角矩形 */
+.card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 0;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: .2px;
+    text-align: center;
+    text-decoration: none;
+    background-color: #0055d4;
+    cursor: pointer;
+    user-select: none;
+}
+
+.card:hover {
+    border-color: #fff;
+}
+
+.card:active {
+    border-color: #fff;
+    background-color: rgb(52, 125, 180);
+}
+
+.card:focus-visible {
+    outline: 2px solid #0055d4;
+    outline-offset: 2px;
+}
+
+/* 顶部卡片行：从 body 的 0,0 开始横向排列 */
+.card-row {
+    --card-gap: 10px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    gap: var(--card-gap);
+}
+
+/* 宽卡片 = 两张普通卡片 + 一个卡片间隔 */
+.card-row .card-wide {
+    width: calc(200px + var(--card-gap));
+}
+
+/* 第一张卡片：站点标题与简介，拆成两张动态切换的内容卡片 */
+.card-intro {
+    padding: 0;
+}
+
+.card-intro .card-view {
+    align-items: flex-start;
+    gap: 0;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.card-intro .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.card-intro .card-desc {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+/* 第四张卡片：当前使用状态 */
+.card-status {
+    position: relative;
+    display: block;
+    padding: 0;
+    text-align: left;
+    cursor: default;
+}
+
+.card-status .card-view {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 9px 12px;
+    text-align: left;
+}
+
+.card-status-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    opacity: .9;
+}
+
+.card-status .card-window-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-top: 4px;
+    padding-right: 42px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.card-status .card-media-title {
+    display: block;
+    margin-top: 3px;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-status .card-media-artist {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: .9;
+}
+
+.card-status-state,
+.card-status-source {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    opacity: .9;
+}
+
+.card-status[data-status="online"] {
+    background-color: #107c10;
+}
+
+.card-status[data-status="leave"] {
+    background-color: #0055d4;
+}
+
+.card-status[data-status="offline"] {
+    background-color: #d13438;
+}
+
+.card-status[data-status="unknown"] {
+    color: #1a1a1a;
+    background-color: #f2b705;
+}
+
+/* 动态卡片：多张内容卡片上下切换或翻滚 */
+.card-dynamic {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-view {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-sizing: border-box;
+    padding: 8px;
+    background-color: inherit;
+    transform: translateY(100%);
+    /* 起步黏住，中后段放缓并平滑落位 */
+    transition: transform .8s cubic-bezier(.75, 0, .55, 1);
+    pointer-events: none;
+}
+
+.card-view.is-active {
+    z-index: 2;
+    transform: translateY(0);
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, .18);
+}
+
+.card-view.is-leaving {
+    z-index: 1;
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* 翻滚动画：整个卡片绕水平轴翻转 360° */
+.card-dynamic.is-tumbling {
+    animation: card-tumble .8s cubic-bezier(.75, 0, .55, 1) both;
+    backface-visibility: hidden;
+}
+
+.card-dynamic.is-tumbling .card-view {
+    transition: none;
+}
+
+@keyframes card-tumble {
+    from {
+        transform: perspective(600px) rotateX(0deg);
+    }
+
+    to {
+        transform: perspective(600px) rotateX(360deg);
+    }
+}
+
+.card-date .card-weekday,
+.card-date .card-date-label {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.card-date .card-day {
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.card-date .card-time {
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-view,
+    .card-dynamic.is-tumbling {
+        transition: none;
+        animation: none;
+    }
 }

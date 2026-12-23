@@ -10,16 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 .then(r => r.text())
                 .then(html => {
                     const doc = new DOMParser().parseFromString(html, "text/html");
-                    const bg = doc.body.getAttribute("background");
-                    const img = doc.querySelector("img[src]");
-                    const src = bg || (img && img.getAttribute("src"));
-                    if (src) {
-                        const root = document.documentElement;
-                        root.style.backgroundImage = 'url("' + src + '")';
-                        root.style.backgroundSize = "cover";
-                        root.style.backgroundPosition = "center center";
-                        root.style.backgroundRepeat = "no-repeat";
-                        root.style.backgroundAttachment = "fixed";
+                    const bgColor = doc.body.style.backgroundColor;
+                    if (bgColor) {
+                        document.documentElement.style.backgroundColor = bgColor;
                     }
                     el.removeAttribute("w3-include-html");
                 });

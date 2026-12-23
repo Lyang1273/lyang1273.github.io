@@ -145,9 +145,48 @@
             outline: 2px solid #2f8fd0;
             outline-offset: 1px;
         }
+
+        /* 为 body 左上角的卡片行留出空间 */
+        body {
+            padding-top: 124px;
+        }
     </style>
 </head>
 <body>
+    <div class="card-row">
+        <div class="card card-wide card-intro card-dynamic" id="intro-card">
+            <div class="card-view is-active" data-view="title">
+                <strong class="card-title">Lyang1273的个人站点</strong>
+            </div>
+            <div class="card-view" data-view="desc" aria-hidden="true">
+                <span class="card-desc">这是 Lyang 的个人站点，你可以在这里了解他的最新动态，也可以看看他制作的项目。</span>
+            </div>
+        </div>
+        <a class="card card-date card-dynamic" id="date-card" href="https://time.is/" target="_blank" rel="noopener noreferrer" title="前往 time.is">
+            <div class="card-view is-active" data-view="date">
+                <span class="card-weekday" id="card-weekday"></span>
+                <span class="card-day" id="card-day"></span>
+            </div>
+            <div class="card-view" data-view="time" aria-hidden="true">
+                <span class="card-date-label">时间</span>
+                <span class="card-time" id="card-time"></span>
+            </div>
+        </a>
+        <a class="card" href="/project">项目</a>
+        <div class="card card-wide card-status card-dynamic" id="status-card" data-status="unknown">
+            <div class="card-view is-active" data-view="window">
+                <span class="card-status-label">正在使用</span>
+                <strong class="card-window-title" id="status-window-title">获取中…</strong>
+                <span class="card-status-state" id="status-state">获取中</span>
+            </div>
+            <div class="card-view" data-view="media" aria-hidden="true">
+                <span class="card-status-label">正在播放</span>
+                <strong class="card-media-title" id="media-title"></strong>
+                <span class="card-media-artist" id="media-artist"></span>
+                <span class="card-status-source" id="media-source"></span>
+            </div>
+        </div>
+    </div>
     <div w3-include-html="/wallpaper.html"></div>
     <object data="/header.html" width="100%" height="50"></object>
 
@@ -234,6 +273,207 @@
     </div>
 
     <script>
+        (function () {
+            var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var cleanupDelay = reduceMotion ? 0 : 950;
+            var tumbleSwapDelay = reduceMotion ? 0 : 500;
+
+            function createCardSwitcher(cardId, updateNext, canSwitch) {
+                var card = document.getElementById(cardId);
+                if (!card) return;
+
+                var views = card.querySelectorAll(".card-view");
+                if (views.length < 2) return;
+
+                var activeIndex = 0;
+
+                function switchView() {
+                    if (canSwitch && !canSwitch()) return;
+
+                    var current = views[activeIndex];
+                    var next = views[1 - activeIndex];
+
+                    if (updateNext) updateNext(next);
+
+                    activeIndex = 1 - activeIndex;
+
+                    // 随机选择“覆盖上移”或“整张卡片翻滚”动画
+                    if (!reduceMotion && Math.random() < 0.5) {
+                        card.classList.add("is-tumbling");
+                        current.classList.remove("is-leaving");
+                        next.classList.remove("is-leaving");
+
+                        // 卡片转到背面时再切换内容
+                        window.setTimeout(function () {
+                            current.classList.remove("is-active");
+                            current.setAttribute("aria-hidden", "true");
+                            next.classList.add("is-active");
+                            next.removeAttribute("aria-hidden");
+                        }, tumbleSwapDelay);
+
+                        window.setTimeout(function () {
+                            card.classList.remove("is-tumbling");
+                        }, cleanupDelay);
+                        return;
+                    }
+
+                    next.classList.remove("is-leaving");
+                    next.classList.add("is-active");
+                    next.removeAttribute("aria-hidden");
+
+                    current.classList.remove("is-active");
+                    current.classList.add("is-leaving");
+                    current.setAttribute("aria-hidden", "true");
+
+                    window.setTimeout(function () {
+                        current.classList.remove("is-leaving");
+                    }, cleanupDelay);
+                }
+
+                window.setInterval(switchView, 5000);
+            }
+
+            var weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+            var weekday = document.getElementById("card-weekday");
+            var day = document.getElementById("card-day");
+            var time = document.getElementById("card-time");
+
+            function updateDate() {
+                var now = new Date();
+                weekday.textContent = weekdays[now.getDay()];
+                day.textContent = now.getDate();
+            }
+
+            function updateTime() {
+                var now = new Date();
+                var hours = String(now.getHours()).padStart(2, "0");
+                var minutes = String(now.getMinutes()).padStart(2, "0");
+                time.textContent = hours + ":" + minutes;
+            }
+
+            if (weekday && day && time) {
+                updateDate();
+                updateTime();
+                window.setInterval(updateTime, 1000);
+                createCardSwitcher("date-card", function (next) {
+                    if (next.dataset.view === "time") {
+                        updateTime();
+                    } else {
+                        updateDate();
+                    }
+                });
+            }
+
+            createCardSwitcher("intro-card");
+            window.createCardSwitcher = createCardSwitcher;
+        })();
+
+        (function () {
+            var card = document.getElementById("status-card");
+            if (!card) return;
+
+            var title = document.getElementById("status-window-title");
+            var state = document.getElementById("status-state");
+            var mediaTitle = document.getElementById("media-title");
+            var mediaArtist = document.getElementById("media-artist");
+            var mediaSource = document.getElementById("media-source");
+            var hasMedia = false;
+            var statusText = {
+                online: "在线",
+                leave: "离开",
+                offline: "离线"
+            };
+
+            function clearMedia() {
+                hasMedia = false;
+                mediaTitle.textContent = "";
+                mediaTitle.removeAttribute("title");
+                mediaArtist.textContent = "";
+                mediaArtist.removeAttribute("title");
+                mediaSource.textContent = "";
+                mediaSource.removeAttribute("title");
+            }
+
+            function renderMedia(media) {
+                if (!media || typeof media !== "object") {
+                    clearMedia();
+                    return;
+                }
+
+                hasMedia = true;
+
+                var songTitle = media.title ? String(media.title) : "未知曲目";
+                var artist = media.artist ? String(media.artist) : "";
+                var source = media.source ? String(media.source) : "";
+
+                mediaTitle.textContent = songTitle;
+                mediaTitle.title = songTitle;
+                mediaArtist.textContent = artist;
+                mediaArtist.title = artist;
+                mediaSource.textContent = source ? "来自 " + source : "";
+                mediaSource.title = source ? "来自 " + source : "";
+            }
+
+            function showUnknown() {
+                card.dataset.status = "unknown";
+                title.textContent = "无法获取";
+                title.removeAttribute("title");
+                state.textContent = "未知";
+                clearMedia();
+            }
+
+            function renderStatus(data) {
+                var status = data && data.status;
+                if (status !== "online" && status !== "leave" && status !== "offline") {
+                    showUnknown();
+                    return;
+                }
+
+                var windowTitle = data.window_title ? String(data.window_title) : "未知窗口";
+                card.dataset.status = status;
+                title.textContent = windowTitle;
+                title.title = windowTitle;
+                state.textContent = statusText[status];
+                renderMedia(data.media);
+            }
+
+            window.createCardSwitcher("status-card", null, function () {
+                if (hasMedia) return true;
+                var activeView = card.querySelector(".card-view.is-active");
+                return activeView && activeView.dataset.view !== "window";
+            });
+
+            var statusUrls = [
+                "/api/status",
+                "https://lyang1273-github-io.pages.dev/api/status",
+                "https://api.lyang.de5.net/status/windows"
+            ];
+
+            function requestStatus(index) {
+                if (index >= statusUrls.length) {
+                    return Promise.reject(new Error("status unavailable"));
+                }
+
+                return fetch(statusUrls[index], { cache: "no-store" })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error("HTTP " + response.status);
+                        return response.json();
+                    })
+                    .catch(function () {
+                        return requestStatus(index + 1);
+                    });
+            }
+
+            function loadStatus() {
+                requestStatus(0)
+                    .then(renderStatus)
+                    .catch(showUnknown);
+            }
+
+            loadStatus();
+            window.setInterval(loadStatus, 30000);
+        })();
+
         (function () {
             var modal = document.getElementById("construction-modal");
             if (!modal) return;

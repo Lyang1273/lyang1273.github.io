@@ -1,24 +1,23 @@
 <script>
     (function () {
         if (location.pathname.replace(/\/+$/, "").endsWith("/header.html")) {
-            document.documentElement.classList.add("vista-toolbar-doc");
+            document.documentElement.classList.add("metro-toolbar-doc");
         }
     })();
 </script>
 <style>
-    html.vista-toolbar-doc,
-    html.vista-toolbar-doc body {
+    html.metro-toolbar-doc,
+    html.metro-toolbar-doc body {
         margin: 0;
         padding: 0;
         background: transparent;
     }
 
-    html.vista-toolbar-doc body {
+    html.metro-toolbar-doc body {
         overflow: hidden;
     }
 
-    .vista-toolbar {
-        position: relative;
+    .metro-toolbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -30,190 +29,103 @@
         overflow: hidden;
         font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
         color: #fff;
-        background-color: #2f6f99;
-        background-image:
-            /* 顶部镜面亮边 */
-            linear-gradient(180deg,
-                rgba(151, 151, 151, 0.62) 0,
-                rgba(225, 246, 255, .28) 1px,
-                rgba(255, 255, 255, 0) 2px),
-            /* 细微横向纹理 */
-            repeating-linear-gradient(90deg,
-                rgba(255, 255, 255, .018) 0 1px,
-                rgba(255, 255, 255, 0) 1px 4px),
-            /* 上半部玻璃反光 / 下半部压暗 */
-            linear-gradient(180deg,
-                rgba(255, 255, 255, .30) 0%,
-                rgba(255, 255, 255, .12) 34%,
-                rgba(255, 255, 255, 0) 49%,
-                rgba(0, 40, 80, .10) 50%,
-                rgba(0, 40, 80, .18) 100%),
-            /* 半透明蓝色 Aero 玻璃主体 */
-            linear-gradient(180deg,
-                rgba(88, 86, 199, 0.3) 10%,
-                rgba(88, 99, 255, 0.3) 25%,
-                rgba(45, 76, 248, 0.4) 85%,
-                rgba(29, 77, 233, 0.4) 100%);
-        border-bottom: 1px solid rgba(10, 60, 96, .9);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, .85),
-            inset 0 -1px 0 rgba(155, 210, 240, .35),
-            0 2px 4px rgba(0, 0, 0, .32);
+        background: rgb(0, 108, 193);
     }
 
-    .vista-toolbar .toolbar-brand {
-        position: relative;
-        z-index: 1;
+    .metro-toolbar .toolbar-brand {
         display: flex;
         align-items: center;
         flex-shrink: 0;
         font-size: 14px;
         font-weight: 600;
         letter-spacing: .3px;
-        color: #fff;
-        text-shadow:
-            0 1px 1px rgba(0, 38, 70, .9),
-            0 0 3px rgba(255, 255, 255, .22);
         white-space: nowrap;
     }
 
-    .vista-toolbar .toolbar-nav {
-        position: relative;
-        z-index: 1;
+    .metro-toolbar .toolbar-nav {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
         gap: 1px;
-        min-width: 0;
         height: 100%;
-        margin-left: auto;
     }
 
-    .vista-toolbar .header-link {
+    .metro-toolbar .header-link {
         display: flex;
         align-items: center;
-        min-width: 0;
-        height: 100%;
-        text-decoration: none;
-        color: inherit;
         flex-shrink: 0;
+        height: 100%;
+        color: inherit;
+        text-decoration: none;
     }
 
-    .vista-toolbar .header-btn {
+    .metro-toolbar .header-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         box-sizing: border-box;
         height: 22px;
-        padding: 0 9px;
-        border: 1px solid transparent;
-        border-radius: 3px;
+        padding: 0 7px;
+        border: 2px solid transparent;
         font-size: 12px;
         font-weight: 500;
         line-height: 1;
         letter-spacing: .2px;
         white-space: nowrap;
-        color: #fff;
-        text-shadow:
-            0 1px 1px rgba(0, 38, 70, .92),
-            0 0 2px rgba(0, 38, 70, .45);
-        background: transparent;
-        cursor: pointer;
         user-select: none;
         transition:
-            background .16s ease,
-            border-color .16s ease,
-            box-shadow .16s ease,
-            filter .16s ease,
-            transform .1s ease;
+            background-color .16s ease,
+            border-color .16s ease;
     }
 
-    /* 悬停：浅蓝玻璃高亮面板 */
-    .vista-toolbar .header-link:hover .header-btn {
-        border-color: rgba(255, 255, 255, .62);
-        background:
-            linear-gradient(180deg,
-                rgba(255, 255, 255, .40) 0%,
-                rgba(214, 240, 255, .24) 46%,
-                rgba(140, 200, 235, .16) 50%,
-                rgba(255, 255, 255, .18) 100%);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, .82),
-            inset 0 -1px 0 rgba(0, 50, 90, .28),
-            0 1px 2px rgba(0, 30, 60, .28);
+    /* 悬停：直角矩形 3px 边框 */
+    .metro-toolbar .header-link:hover .header-btn {
+        border-color: #fff;
     }
 
-    /* 激活：仿“打开控制面板”的浅蓝玻璃高亮状态 */
-    .vista-toolbar .header-btn.active {
-        border-color: rgba(255, 255, 255, .82);
-        background:
-            linear-gradient(180deg,
-                rgba(232, 248, 255, .66) 0%,
-                rgba(172, 222, 250, .48) 45%,
-                rgba(104, 180, 226, .36) 50%,
-                rgba(70, 150, 205, .46) 100%);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, .95),
-            inset 1px 0 0 rgba(255, 255, 255, .35),
-            inset 0 -1px 0 rgba(0, 55, 100, .34),
-            inset 0 0 10px rgba(200, 238, 255, .28),
-            0 1px 3px rgba(0, 30, 60, .32),
-            0 0 6px rgba(180, 228, 255, .25);
-        text-shadow:
-            0 1px 1px rgba(0, 34, 64, .95),
-            0 0 2px rgba(0, 34, 64, .5);
+    /* 当前页面 / 点击：直角矩形 3px 边框 */
+    .metro-toolbar .header-btn.active,
+    .metro-toolbar .header-btn:active {
+        border-color: #fff;
+        background-color: rgba(255, 255, 255, .2);
     }
 
-    .vista-toolbar .header-link:hover .header-btn.active {
-        filter: brightness(1.07);
-    }
-
-    .vista-toolbar .header-btn:active {
-        transform: translateY(1px);
-        box-shadow:
-            inset 0 2px 4px rgba(0, 45, 85, .45),
-            inset 0 -1px 0 rgba(255, 255, 255, .25),
-            0 1px 1px rgba(0, 30, 60, .22);
-        transition-duration: .05s;
-    }
-
-    .vista-toolbar .header-link:focus-visible {
+    .metro-toolbar .header-link:focus-visible {
         outline: none;
     }
 
-    .vista-toolbar .header-link:focus-visible .header-btn {
+    .metro-toolbar .header-link:focus-visible .header-btn {
         outline: 2px solid rgba(255, 255, 255, .85);
         outline-offset: 1px;
     }
 
     @media (max-width: 460px) {
-        .vista-toolbar {
+        .metro-toolbar {
             gap: 4px;
             padding: 0 4px 0 8px;
         }
 
-        .vista-toolbar .toolbar-brand {
+        .metro-toolbar .toolbar-brand {
             font-size: 12px;
         }
 
-        .vista-toolbar .toolbar-nav {
+        .metro-toolbar .toolbar-nav {
             gap: 0;
         }
 
-        .vista-toolbar .header-btn {
+        .metro-toolbar .header-btn {
             padding: 0 6px;
             font-size: 11px;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .vista-toolbar .header-btn {
+        .metro-toolbar .header-btn {
             transition: none;
         }
     }
 </style>
 
-<header class="vista-toolbar">
+<header class="metro-toolbar">
     <div class="toolbar-brand">Lyang1273</div>
 
     <nav class="toolbar-nav" aria-label="主导航">
@@ -234,10 +146,10 @@
 
 <script>
     (function () {
-        if (!document.documentElement.classList.contains("vista-toolbar-doc")) return;
+        if (!document.documentElement.classList.contains("metro-toolbar-doc")) return;
         try {
             var currentPath = window.top.location.pathname;
-            document.querySelectorAll(".vista-toolbar .header-btn").forEach(function (btn) {
+            document.querySelectorAll(".metro-toolbar .header-btn").forEach(function (btn) {
                 var link = btn.parentElement.getAttribute("href") || "";
                 if (link === currentPath || (currentPath === "/" && link === "/index.html")) {
                     btn.classList.add("active");
